@@ -1,0 +1,61 @@
+{
+  "portfolioTitle": "Studio Gansa — 6-Concept Binder Portfolio",
+  "client": "On The Vine Craft Beer & Wine",
+  "activeConceptId": "concept-1",
+  "concepts": [
+    {
+      "id": "concept-1",
+      "number": 1,
+      "shortLabel": "Concept 1",
+      "name": "Neighborhood Warmth & Editorial Lookbook",
+      "tagline": "Bright sunlit boutique aesthetic with real storefront framing, Mix & Match hero, Tasting Night spotlight, 53-SKU BOPIS catalog, live DigitalPour taps, and locked Owner Portal.",
+      "status": "live",
+      "payloadMode": "embedded"
+    },
+    {
+      "id": "concept-2",
+      "number": 2,
+      "shortLabel": "Concept 2",
+      "name": "Concept 2 Slot",
+      "tagline": "Reserved binder slot — drop concepts/concept-2.enc.json and flip status to live.",
+      "status": "coming_soon",
+      "encryptedPayloadPath": "concepts/concept-2.enc.json"
+    },
+    {
+      "id": "concept-3",
+      "number": 3,
+      "shortLabel": "Concept 3",
+      "name": "Concept 3 Slot",
+      "tagline": "Reserved binder slot — drop concepts/concept-3.enc.json and flip status to live.",
+      "status": "coming_soon",
+      "encryptedPayloadPath": "concepts/concept-3.enc.json"
+    },
+    {
+      "id": "concept-4",
+      "number": 4,
+      "shortLabel": "Concept 4",
+      "name": "Concept 4 Slot",
+      "tagline": "Reserved binder slot — drop concepts/concept-4.enc.json and flip status to live.",
+      "status": "coming_soon",
+      "encryptedPayloadPath": "concepts/concept-4.enc.json"
+    },
+    {
+      "id": "concept-5",
+      "number": 5,
+      "shortLabel": "Concept 5",
+      "name": "Concept 5 Slot",
+      "tagline": "Reserved binder slot — drop concepts/concept-5.enc.json and flip status to live.",
+      "status": "coming_soon",
+      "encryptedPayloadPath": "concepts/concept-5.enc.json"
+    },
+    {
+      "id": "concept-6",
+      "number": 6,
+      "shortLabel": "Concept 6",
+      "name": "Concept 6 Slot",
+      "tagline": "Reserved binder slot — drop concepts/concept-6.enc.json and flip status to live.",
+      "status": "coming_soon",
+      "encryptedPayloadPath": "concepts/concept-6.enc.json"
+    }
+  ]
+}

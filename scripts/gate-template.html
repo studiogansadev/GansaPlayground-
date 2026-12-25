@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive" />
+  <title>Private Client Preview — Studio Gansa</title>
+  <style>
+    :root {
+      --bg-base: #120F0C;
+      --bg-surface: #1B1612;
+      --bg-elevated: #251E18;
+      --border-warm: #3A2E24;
+      --ink-primary: #F7EFE4;
+      --ink-muted: #B8A99A;
+      --amber: #E6AE52;
+      --amber-hover: #F0BE69;
+      --teal: #35C6D0;
+      --danger: #F87171;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, #221A13 0%, var(--bg-base) 65%);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .lock-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(230, 174, 82, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin: 0 0 2px 0;
+    }
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+    .subtitle {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0 0 24px 0;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #D8C7B4;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--ink-primary);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="password"] {
+      padding-right: 64px;
+    }
+    input:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(230, 174, 82, 0.16);
+    }
+    .toggle-pw {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .toggle-pw:hover {
+      color: var(--ink-primary);
+    }
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 20px 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .remember-row input {
+      accent-color: var(--amber);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    .submit-btn {
+      width: 100%;
+      background: var(--amber);
+      color: #16110C;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .submit-btn:hover:not(:disabled) {
+      background: var(--amber-hover);
+    }
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    .status-msg {
+      margin-top: 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      min-height: 18px;
+      color: var(--danger);
+    }
+    .status-msg.info {
+      color: var(--teal);
+    }
+    .footer-note {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(58, 46, 36, 0.7);
+      font-size: 11.5px;
+      color: #8F8173;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .enc-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--teal);
+      background: rgba(53, 198, 208, 0.1);
+      border: 1px solid rgba(53, 198, 208, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="gate-card" aria-labelledby="gateTitle">
+    <div class="badge-row">
+      <div class="lock-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow">Studio Gansa</p>
+        <h1 id="gateTitle">Private Client Preview</h1>
+      </div>
+    </div>
+
+    <p class="subtitle">
+      This staging build is encrypted and restricted to authorized reviewers. Enter your assigned preview username and password to decrypt and launch the 6-Concept Binder Portfolio.
+    </p>
+
+    <form id="unlockForm" autocomplete="on">
+      <div class="field">
+        <label for="usernameInput">Username</label>
+        <div class="input-wrap">
+          <input id="usernameInput" name="username" type="text" autocomplete="username" placeholder="Enter preview username" required autofocus />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="passwordInput">Password</label>
+        <div class="input-wrap">
+          <input id="passwordInput" name="password" type="password" autocomplete="current-password" placeholder="Enter preview password" required />
+          <button type="button" id="togglePwBtn" class="toggle-pw" aria-label="Show password">Show</button>
+        </div>
+      </div>
+
+      <label class="remember-row">
+        <input id="rememberSession" type="checkbox" checked />
+        <span>Keep unlocked for this browser tab session</span>
+      </label>
+
+      <button type="submit" id="unlockBtn" class="submit-btn">Unlock Preview</button>
+      <div id="statusMsg" class="status-msg" role="alert" aria-live="polite"></div>
+    </form>
+
+    <div class="footer-note">
+      <span>Protected staging environment</span>
+      <span class="enc-pill">AES-256-GCM</span>
+    </div>
+  </main>
+
+  <script id="sg-encrypted-payload" type="application/json">{{ENCRYPTED_PAYLOAD}}</script>
+  <script>
+    (function () {
+      const SESSION_KEY = 'sg_preview_auth_v1';
+      const payload = JSON.parse(document.getElementById('sg-encrypted-payload').textContent);
+      const form = document.getElementById('unlockForm');
+      const userEl = document.getElementById('usernameInput');
+      const passEl = document.getElementById('passwordInput');
+      const rememberEl = document.getElementById('rememberSession');
+      const btnEl = document.getElementById('unlockBtn');
+      const statusEl = document.getElementById('statusMsg');
+      const togglePwBtn = document.getElementById('togglePwBtn');
+
+      togglePwBtn.addEventListener('click', function () {
+        const showing = passEl.type === 'text';
+        passEl.type = showing ? 'password' : 'text';
+        togglePwBtn.textContent = showing ? 'Show' : 'Hide';
+        togglePwBtn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      });
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const len = bin.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      async function decryptWithCredentials(username, password) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error('SECURE_CONTEXT_REQUIRED');
+        }
+        const enc = new TextEncoder();
+        const passphrase = username.trim().toLowerCase() + ':' + password;
+        const baseKey = await window.crypto.subtle.importKey(
+          'raw',
+          enc.encode(passphrase),
+          'PBKDF2',
+          false,
+          ['deriveKey']
+        );
+        const aesKey = await window.crypto.subtle.deriveKey(
+          {
+            name: 'PBKDF2',
+            salt: b64ToBytes(payload.salt),
+            iterations: payload.iter,
+            hash: 'SHA-256'
+          },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        const plainBuf = await window.crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: b64ToBytes(payload.iv) },
+          aesKey,
+          b64ToBytes(payload.ct)
+        );
+        return new TextDecoder().decode(plainBuf);
+      }
+
+      function mountHtml(html) {
+        document.open();
+        document.write(html);
+        document.close();
+      }
+
+      async function attemptUnlock(username, password, saveSession) {
+        btnEl.disabled = true;
+        btnEl.textContent = 'Decrypting preview...';
+        statusEl.className = 'status-msg info';
+        statusEl.textContent = 'Verifying credentials...';
+
+        try {
+          const html = await decryptWithCredentials(username, password);
+          if (saveSession) {
+            try {
+              sessionStorage.setItem(SESSION_KEY, JSON.stringify({ u: username, p: password }));
+            } catch (e) {}
+          }
+          mountHtml(html);
+        } catch (err) {
+          btnEl.disabled = false;
+          btnEl.textContent = 'Unlock Preview';
+          statusEl.className = 'status-msg';
+          if (err && err.message === 'SECURE_CONTEXT_REQUIRED') {
+            statusEl.textContent = 'Browser Web Crypto requires HTTPS (such as GitHub Pages) or localhost.';
+          } else {
+            statusEl.textContent = 'Invalid username or password. Please check your credentials and try again.';
+            passEl.select();
+          }
+          try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+        }
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        attemptUnlock(userEl.value, passEl.value, rememberEl.checked);
+      });
+
+      // Auto-unlock if already authenticated in this tab session
+      try {
+        const saved = sessionStorage.getItem(SESSION_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.u && parsed.p) {
+            attemptUnlock(parsed.u, parsed.p, false);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Local unencrypted working files (never commit plaintext client assets)
+local-src/
+*.local.html
+.DS_Store
+Thumbs.db
