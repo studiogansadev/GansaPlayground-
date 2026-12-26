@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "prdRef": "PRD 8.13 Unified Store Schedule & Calendar",
+  "store": {
+    "name": "On The Vine Craft Beer & Wine",
+    "address": "15250 Siesta Key Way, Rockville, MD 20850",
+    "phone": "(301) 250-9973",
+    "socials": {
+      "instagram": "https://www.instagram.com/onthevinecbw",
+      "facebook": "https://www.facebook.com/share/14yrSevSHpV/"
+    }
+  },
+  "weeklyHours": [
+    { "daysLabel": "Mon–Wed", "days": [1, 2, 3], "open": "1:00 PM", "close": "9:30 PM" },
+    { "daysLabel": "Thu–Sat", "days": [4, 5, 6], "open": "11:00 AM", "close": "10:30 PM" },
+    { "daysLabel": "Sun", "days": [0], "open": "11:00 AM", "close": "8:00 PM" }
+  ],
+  "scheduledExceptions": [
+    {
+      "id": "holiday-dec-2026",
+      "enabled": true,
+      "label": "Holiday Hours",
+      "dateRange": "Dec 24–26",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-26",
+      "isOpen": true,
+      "hoursText": "10 AM – 9 PM"
+    }
+  ],
+  "activePromotion": {
+    "id": "mix-match-singles",
+    "headline": "MIX & MATCH",
+    "category": "19.2oz Craft Singles",
+    "type": "percent",
+    "minQty": 5,
+    "discountValue": 10
+  },
+  "upcomingEvents": [
+    {
+      "id": "tasting-barolo-2027-01-07",
+      "enabled": true,
+      "eyebrow": "Events at the Store",
+      "headline": "TASTING NIGHT",
+      "dateIso": "2027-01-07",
+      "dateDisplay": "Thursday, Jan 7, 2027",
+      "timeDisplay": "6–8 PM",
+      "feature": "Barolo & Barbaresco",
+      "subtitle": "Thursday, Jan 7, 2027 · 6–8 PM · Barolo & Barbaresco"
+    }
+  ]
+}
