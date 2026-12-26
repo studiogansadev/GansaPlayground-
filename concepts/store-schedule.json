@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.0",
-  "prdRef": "PRD 8.13 Unified Store Schedule & Calendar",
+  "schemaVersion": "1.1",
+  "prdRef": "PRD 8.13 Unified Store Schedule & Calendar (Addendum Two)",
   "store": {
     "name": "On The Vine Craft Beer & Wine",
     "address": "15250 Siesta Key Way, Rockville, MD 20850",
@@ -35,6 +35,19 @@
     "minQty": 5,
     "discountValue": 10
   },
+  "scheduledPromos": [
+    {
+      "id": "promo-mix-match-dec26",
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-27",
+      "headline": "MIX & MATCH",
+      "category": "19.2oz Craft Singles",
+      "type": "percent",
+      "minQty": 5,
+      "discountValue": 10,
+      "shortLabel": "Mix & Match 10%"
+    }
+  ],
   "upcomingEvents": [
     {
       "id": "tasting-barolo-2027-01-07",
