@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.1",
-  "prdRef": "PRD 8.13 Unified Store Schedule & Calendar (Addendum Two)",
+  "schemaVersion": "1.2",
+  "prdRef": "PRD 8.13 Unified Store Schedule & Calendar + OTV15250 Inline Radio",
   "store": {
     "name": "On The Vine Craft Beer & Wine",
     "address": "15250 Siesta Key Way, Rockville, MD 20850",
@@ -9,6 +9,11 @@
       "instagram": "https://www.instagram.com/onthevinecbw",
       "facebook": "https://www.facebook.com/share/14yrSevSHpV/"
     }
+  },
+  "radio": {
+    "enabled": true,
+    "url": "https://open.spotify.com/playlist/37i9dQZF1DX4WYpdgoIcn6",
+    "subtitle": "In-Store Curated Channel"
   },
   "weeklyHours": [
     { "daysLabel": "Mon–Wed", "days": [1, 2, 3], "open": "1:00 PM", "close": "9:30 PM" },
